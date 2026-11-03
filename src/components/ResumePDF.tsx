@@ -75,7 +75,7 @@ const ResumePDF = () => {
 
                             <div className="text-right">
                             <p className="text-xs text-[#6b7280]">
-                                2023 — Present
+                                2026
                             </p>
 
                             <p className="text-[10px] text-[#6b7280] mt-1">
@@ -87,86 +87,6 @@ const ResumePDF = () => {
                         <p className="text-xs text-[#4b5563] leading-relaxed mt-3">
                             Worked with fellow interns across different tech stacks to
                             build a performant, pixel-perfect learning management system.
-                        </p>
-
-                        <div className="flex flex-wrap gap-2 mt-3">
-                            {['React', 'TypeScript', 'Framer Motion'].map((tech) => (
-                            <span
-                                key={tech}
-                                className="flex items-center justify-center px-2 py-1 rounded-md text-[9px] font-semibold"
-                            >
-                                {tech}
-                            </span>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div>
-                        <div className="flex justify-between gap-4">
-                            <div>
-                            <h3 className="text-sm font-bold">
-                                Frontend Developer (Intern)
-                            </h3>
-
-                            <p className="text-xs font-semibold text-[#7c4dff] mt-1">
-                                Fintava
-                            </p>
-                            </div>
-
-                            <div className="text-right">
-                            <p className="text-xs text-[#6b7280]">
-                                2024 — 2025
-                            </p>
-
-                            <p className="text-[10px] text-[#6b7280] mt-1">
-                                Lagos, Nigeria
-                            </p>
-                            </div>
-                        </div>
-
-                        <p className="text-xs text-[#4b5563] leading-relaxed mt-3">
-                            Leading frontend architecture for a fintech SaaS platform
-                            serving 200k+ users across West Africa.
-                        </p>
-
-                        <div className="flex flex-wrap gap-2 mt-3">
-                            {['React', 'TypeScript', 'Framer Motion'].map((tech) => (
-                            <span
-                                key={tech}
-                                className="flex items-center justify-center px-2 py-1 rounded-md text-[9px] font-semibold"
-                            >
-                                {tech}
-                            </span>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div>
-                        <div className="flex justify-between gap-4">
-                            <div>
-                            <h3 className="text-sm font-bold">
-                                Frontend Developer (Intern)
-                            </h3>
-
-                            <p className="text-xs font-semibold text-[#7c4dff] mt-1">
-                                Raven Atlas
-                            </p>
-                            </div>
-
-                            <div className="text-right">
-                            <p className="text-xs text-[#6b7280]">
-                                2023 — 2024
-                            </p>
-
-                            <p className="text-[10px] text-[#6b7280] mt-1">
-                                Lagos, Nigeria
-                            </p>
-                            </div>
-                        </div>
-
-                        <p className="text-xs text-[#4b5563] leading-relaxed mt-3">
-                            Built and maintained the design system and core product
-                            interfaces from scratch.
                         </p>
 
                         <div className="flex flex-wrap gap-2 mt-3">

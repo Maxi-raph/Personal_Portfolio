@@ -7,15 +7,15 @@ import type { LinkProps } from "@tanstack/react-router";
 type ProjectProp ={
     img: string|undefined,
     title: string,
-    desc: string,
-    stacks: string[],
-    route: string,
+    description: string,
+    stacks: string,
+    projectId: string,
     id: number,
     createdAt?: string,
     params?: LinkProps['params'],
 }
 
-const ProjectCard = ({img, title, desc, stacks, route, id, params}:ProjectProp) => {
+const ProjectCard = ({img, title, description, stacks, projectId, id, params}:ProjectProp) => {
     return ( 
         <AnimatePresence>
             <motion.div 
@@ -30,16 +30,16 @@ const ProjectCard = ({img, title, desc, stacks, route, id, params}:ProjectProp) 
             bg-surface-elevated h-fit rounded-3xl shadow-xl hover:scale-104 transition-all duration-75 ease-in-out">
                 {img && (
                 <div className="relative h-52 border-b border-text-muted">
-                    <span className="hidden md:absolute top-4 left-5 text-accent-text text-sm">{id < 10 && 0}{id}</span>
-                    <img src={img} alt={title} className=""/>
+                    <span className="hidden md:absolute top-4 left-5 text-accent-text text-sm">{id < 10 && 0}{Number(id) + 71}</span>
+                    <img src={img} alt={title} className="w-full h-full rounded-tr-3xl rounded-tl-3xl object-cover"/>
                 </div>
                 )}
                 <div className="flex flex-col h-[45%] gap-4 mt-6 px-6">
                     <span className="md:hidden block top-4 left-5 text-accent-text text-sm">{id < 10 && 0}{id}</span>
                     <h3 className="font-semibold text-text-primary text-md">{title}</h3>
-                    <p className="text-text-secondary text-sm">{desc}</p>
+                    <p className="text-text-secondary text-sm">{description}</p>
                     <div className="flex flex-wrap gap-4 w-full">
-                        {stacks.length > 0 && stacks.map(stack =>(
+                        {stacks.split(',').length > 0 && stacks.split(',').map(stack =>(
                             <div key={stack} className="py-1 px-2 rounded-lg text-[10px] lg:text-nowrap text-text-primary bg-surface shadow-shadow-medium shadow-md">
                                 {stack}
                             </div>
@@ -48,8 +48,8 @@ const ProjectCard = ({img, title, desc, stacks, route, id, params}:ProjectProp) 
                     <hr className="w-full h-0 5 text-text-muted" />
                     <AnimatedLink 
                     classes='flex items-center text-accent-primary text-sm hover:text-accent-hover mb-4 hover:scale-90 transition w-fit'
-                    route={route}
-                    params={params}
+                    route= '/projects/detail/$projectId'
+                    params={{ projectId: projectId }}
                     func={()=> undefined}>View Case Study <ArrowRight className='inline-block ml-1 shrink-0' size={14} /></AnimatedLink>
                 </div>
             </motion.div>

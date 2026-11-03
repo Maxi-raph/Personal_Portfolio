@@ -1,6 +1,8 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
+import { createRootRouteWithContext } from '@tanstack/react-router'
+import type { QueryClient } from '@tanstack/react-query'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import { NavProvider } from '#/context/navContext'
@@ -12,9 +14,8 @@ import { Toaster } from 'sonner'
 
 
 const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;}catch(e){}})();`
- const notFoundPage = ()=>{
+ const notFoundPage = ()=> (
 
-  return(
     <div className="flex justify-center pt-35 h-screen">
       <div>
         <div className="relative">
@@ -42,9 +43,23 @@ const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getIte
       </div>
     </div>
   )
- }
 
-export const Route = createRootRoute({
+
+ const errorPage = ({ error }: {error: any}) => (
+    <div className="p-8 text-center">
+      <h1 className="text-2xl font-bold mb-2">Connection Error</h1>
+      <p className="text-gray-600">
+        The backend is probably waking up from sleep. Refresh the page in a moment.
+      </p>
+      <pre className="mt-4 text-sm text-red-500 bg-gray-100 p-4 rounded">
+        {error.message}
+      </pre>
+    </div>
+  )
+
+export const Route = createRootRouteWithContext<{
+  queryClient: QueryClient
+}>()({
   head: () => ({
     meta: [
       {
@@ -67,6 +82,7 @@ export const Route = createRootRoute({
   }),
   shellComponent: RootDocument,
   notFoundComponent: notFoundPage,
+  errorComponent: errorPage,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -76,33 +92,35 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
           <HeadContent />
           </head>
-          <NavProvider>
+          
             <body className="overflow-x-clip">
-              <Toaster 
-                position='top-right'
-                toastOptions={{
-                  className: 'bg-surface-elevated text-text-primary border border-text-muted rounded-xl shadow-lg',
+              <NavProvider> 
+                <Toaster 
+                  position='top-right'
+                  toastOptions={{
+                    className: 'bg-surface-elevated text-text-primary border border-text-muted rounded-xl shadow-lg',
+                  }}
+                />
+                <Header />
+                <main className='px-4'>
+                  {children}
+                </main>
+                <Footer />
+                <TanStackDevtools
+                config={{
+                  position: 'bottom-right',
                 }}
-              />
-              <Header />
-              <main className='px-4'>
-                {children}
-              </main>
-              <Footer />
-              <TanStackDevtools
-              config={{
-                position: 'bottom-right',
-              }}
-              plugins={[
-                {
-                  name: 'Tanstack Router',
-                  render: <TanStackRouterDevtoolsPanel />,
-                },
-              ]}
-              />
-              <Scripts />
+                plugins={[
+                  {
+                    name: 'Tanstack Router',
+                    render: <TanStackRouterDevtoolsPanel />,
+                  },
+                ]}
+                />
+                <Scripts />
+              </NavProvider>
             </body>
-          </NavProvider>
+          
     </html>
   )
 }

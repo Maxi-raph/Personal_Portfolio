@@ -1,5 +1,5 @@
 import AnimatedLink from '#/components/AnimatedLink'
-import LatestProjects from '#/components/LatestProjects'
+import FeaturedProjects from '#/components/FeaturedProjects'
 import HeroSection from '#/components/HeroSection'
 import TechStack from '#/components/TechStack'
 import { useNav } from '#/context/navContext'
@@ -18,7 +18,14 @@ import {
   SiNodedotjs 
 } from 'react-icons/si'
 import AnimatedContainer from '#/components/AnimatedContainer'
+import { QueryClient, queryOptions, useSuspenseQuery, useQueryClient  } from '@tanstack/react-query'
+import { fetchProjects } from '#/api/projects'
 
+
+const projectsQueryOptions = queryOptions({
+  queryFn: fetchProjects,
+  queryKey: ['projects']
+})
 
 export const Route = createFileRoute('/')(
   { component: HomePage ,
@@ -28,12 +35,19 @@ export const Route = createFileRoute('/')(
           title: 'Where your dreams come to life'
         },
       ]
-    })
+    }),
+    loader: ({ context })=> context.queryClient.ensureQueryData(projectsQueryOptions)
   })
 
 function HomePage() {
+  const {data:projects} = useSuspenseQuery(projectsQueryOptions)
   const {isOpen, setIsOpen} = useNav()
 
+  const queryClient = useQueryClient()
+
+  const handleRefresh = () => {
+    queryClient.invalidateQueries({ queryKey: ['projects'] })
+  }
   
   return (
     <main className='relative'>
@@ -41,7 +55,7 @@ function HomePage() {
       onClick={()=>setIsOpen(false)}></div>
       <HeroSection />
       <hr className="text-text-muted w-full h-0.5 mt-18 mb-18" />
-      <LatestProjects />
+      <FeaturedProjects projects={projects}/>
       <hr className="text-text-muted w-full h-0.5 mt-18 mb-18" />
       <AnimatedContainer
         containerType='section'
@@ -90,6 +104,12 @@ function HomePage() {
             <h2 className="text-3xl font-bold text-text-primary max-w-md">
               Tools I work with
             </h2>
+                  <button 
+        onClick={handleRefresh}
+        className="fixed bottom-4 right-4 bg-accent-primary text-background px-4 py-2 rounded-lg shadow-lg z-50"
+      >
+        Refresh Data
+      </button>
             <div className="py-2">
               <TechStack 
               techStack={
