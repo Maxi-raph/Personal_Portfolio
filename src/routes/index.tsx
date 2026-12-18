@@ -104,12 +104,6 @@ function HomePage() {
             <h2 className="text-3xl font-bold text-text-primary max-w-md">
               Tools I work with
             </h2>
-                  <button 
-        onClick={handleRefresh}
-        className="fixed bottom-4 right-4 bg-accent-primary text-background px-4 py-2 rounded-lg shadow-lg z-50"
-      >
-        Refresh Data
-      </button>
             <div className="py-2">
               <TechStack 
               techStack={
@@ -132,9 +126,7 @@ function HomePage() {
                 transition-all'
                 />
             </div>
-      </AnimatedContainer
-      
-        >
+      </AnimatedContainer>
       <hr className="text-text-muted w-full h-0.5 mt-18 mb-18" />
       <section className='page-wrap grid grid-cols-1 md:grid-cols-2 gap-6'>
         <div className='flex flex-col gap-6'>
